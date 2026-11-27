@@ -2,14 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Task 1: Responsive viewport -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Without this tag, mobile browsers may use a wider virtual viewport. -->
+    <!-- Alternative for the experiment:
+    <meta name="viewport" content="width=390">
+    -->
     <title>Profile page</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
     <header class="header">
-        <h1>This is a logo text</h1>
+        <h1 id="galvenais-virsraksts">This is a logo text</h1>
     </header>
 
     <main>
@@ -121,50 +126,42 @@
         </section>
 
         <!--
-            2. CSS Grid Tracks eksperiments.
+            RESPONSIVE / GRID UZDEVUMU PIEZĪMES
 
-            Šeit gala variants ir repeat(4, 1fr).
-            Eksperimentam to var nomainīt uz:
-            grid-template-columns: 200px 200px 200px 200px;
-            vai:
-            grid-template-columns: 2fr 1fr 1fr 1fr;
+            1. Viewport:
+            DevTools -> Ctrl+Shift+M -> pārbaudi 390px.
+            Augšā ir <meta name="viewport" content="width=device-width, initial-scale=1.0">.
+            Eksperimentam to var komentēt un salīdzināt ar viewport=390.
 
-            1fr nozīmē vienu daļu no atlikušās pieejamās vietas.
-            Ar 200px četrām kolonnām vajag 800px + gap + padding,
-            tāpēc pie ~390px platuma saturs vairs neietilpst.
+            2. Kartīte:
+            .kartite izmanto max-width: 100%, tāpēc tā nevar kļūt platāka
+            par savu vecāku konteineru.
+
+            3. Navigācija:
+            @media (max-width: 600px) maina navigācijas izkārtojumu,
+            lai saites mazā ekrānā saliktos rindās/kolonnā un būtu salasāmas.
+
+            4. Mobile-first galerija:
+            Mazā ekrānā .liela ir parasts Grid elements.
+            No 600px ar @media tā kļūst par 2 kolonnu x 2 rindu elementu.
+
+            5. rem:
+            #galvenais-virsraksts izmanto 2.5rem = 40px, ja html font-size ir 16px.
+            h2 izmanto rem arī kā relatīvu fonta izmēru.
+
+            6. vw:
+            .vw-virsraksts demonstrē font-size: 8vw.
+            1vw = 1% no viewport platuma.
+
+            7. Pārbaude:
+            Lapa veidota tā, lai 320px, 390px, 768px un 1280px platumos
+            nerastos horizontāls scroll no mūsu galvenajiem elementiem.
         -->
 
-        <!--
-            3. Vienāda forma:
-            aspect-ratio: 4 / 3 nosaka platuma/augstuma proporciju.
-            object-fit: cover saglabā attēla proporcijas un apgriež lieko daļu,
-            ja attēls neatbilst elementa proporcijai.
-        -->
-
-        <!--
-            4. Responsīvs bez @media:
-            repeat(auto-fit, minmax(150px, 1fr))
-            1280px: parasti 8 kolonnas, ja pietiek vietas.
-            600px: parasti 3 kolonnas.
-            390px: parasti 2 kolonnas.
-            Precīzs skaits atkarīgs arī no gap, padding un pieejamā platuma.
-        -->
-
-        <!--
-            5. auto-fit pret auto-fill:
-            auto-fit "saliek" tukšās kolonnas, ja tajās nav elementu,
-            tāpēc esošie attēli var kļūt platāki.
-            auto-fill saglabā arī tukšās iespējamās kolonnas,
-            tāpēc elementi var palikt šaurāki.
-            Zemāk izmantots auto-fit.
-        -->
-
-        <!--
-            6. Pirmajam attēlam .liela:
-            grid-column: 1 / 3 nozīmē, ka tas aizņem 1. un 2. Grid kolonnu.
-            grid-row: 1 / 3 nozīmē, ka tas aizņem 1. un 2. Grid rindu.
-            height: 100% ļauj lielajam attēlam aizpildīt savu Grid laukumu.
-        -->
+        <section class="vw-demo">
+            <h3 class="vw-virsraksts">8vw virsraksts</h3>
+            <p>Šis virsraksts demonstrē viewport-width (vw) fonta vienību.</p>
+        </section>
 
         <section class="grid-explanation">
             <h3>Grid / Flexbox izvēle</h3>

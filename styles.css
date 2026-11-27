@@ -1,16 +1,27 @@
-main {
-    margin: 40px auto;
-    max-width: 1200px;
-    padding: 0 20px;
-    text-align: center;
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
 }
 
 body {
+    margin: 0;
+    padding: 10px;
     background-color: #f5fff8;
     font-family: cursive;
     border: 2px solid black;
     border-radius: 25px;
-    padding: 10px;
+    overflow-x: hidden;
+}
+
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
 }
 
 header {
@@ -40,16 +51,20 @@ footer {
     color: rgb(0, 162, 255);
 }
 
-h1 {
+/* Task 5: rem
+   W3Schools: 1rem is relative to the root <html> font-size.
+   With html { font-size: 16px }, 2.5rem = 40px. */
+#galvenais-virsraksts {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: larger;
-    line-height: 200px;
+    font-size: 2.5rem; /* 2.5 × 16px = 40px */
+    line-height: 1.3;
     text-align: center;
+    margin: 1rem;
 }
 
 h2 {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: large;
+    font-size: 1.5rem;
     display: inline-block;
     color: darkblue;
     background-color: #bdffd1;
@@ -90,8 +105,6 @@ h5 {
     color: green;
 }
 
-/* ID ir specifiskāks par klasi, tāpēc šeit uzvar #specifity-text. */
-
 table tr:nth-child(even) {
     background-color: #bdffd1;
 }
@@ -101,13 +114,12 @@ h1, h2, h3 {
 }
 
 .kartite {
-    width: 280px;
+    width: 320px;
+    max-width: 100%; /* Task 2: cannot become wider than its parent */
+    margin: 20px auto;
     padding: 15px;
     border: 4px solid black;
-    box-sizing: border-box;
 }
-
-/* box-sizing: border-box nozīmē, ka 280px jau ietver content + padding + border. */
 
 #first-section {
     margin-bottom: 20px;
@@ -117,11 +129,10 @@ h1, h2, h3 {
     margin-top: 30px;
 }
 
-/*
-    Display:
-    block       -> jauna rinda; width/height darbojas.
-    inline      -> jaunā rindā neiet; width/height parasti nepiemēro.
-    inline-block -> nav obligāti jauna rinda; width/height darbojas.
+/* Display:
+   block -> new line; width/height work.
+   inline -> stays in the line; width/height normally do not work.
+   inline-block -> stays inline but width/height work.
 */
 
 ul {
@@ -159,9 +170,8 @@ img {
     display: block;
     margin: 0 auto;
     max-width: 100%;
+    height: auto;
 }
-
-/* margin: 0 auto attēlam darbojas šeit, jo img ir block elements. */
 
 h4 {
     font-size: 28px;
@@ -175,14 +185,8 @@ h4 {
     /* visibility: hidden; */
 }
 
-/*
-    display: none pilnībā izņem elementu no izkārtojuma.
-    visibility: hidden paslēpj elementu, bet tā vieta paliek aizņemta.
-*/
-
-/* =========================
-   FLEXBOX
-   ========================= */
+/* display:none removes the element from layout.
+   visibility:hidden hides it but keeps its layout space. */
 
 .navigation {
     display: flex;
@@ -212,138 +216,96 @@ h4 {
     box-shadow: 5px 5px green;
     align-items: center;
     flex-wrap: wrap;
+    max-width: 100%;
 }
 
 .vizitkarte p {
     flex: 1 1 220px;
 }
 
-/*
-    Flexbox izvēle:
-    Navigācijai un vizītkartei ir viena galvenā ass, tāpēc Flexbox ir ērts.
-    Galerijai vajag vienlaikus kontrolēt rindas un kolonnas, tāpēc tur izmanto Grid.
-*/
-
-/* =========================
-   1. GALERIJA — CSS GRID
-   ========================= */
-
 #galerija {
     margin-top: 50px;
 }
 
 .galerija {
-    display: grid; /* CSS Grid Container */
-
-    /*
-        Gala variants ir responsīvs.
-        Task 1 eksperimentam šo var nomainīt uz repeat(4, 1fr).
-        Grid Tracks = kolonnas un rindas, ko Grid izveido.
-    */
+    display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-
     gap: 15px;
     width: 100%;
-    box-sizing: border-box;
 }
-
-/*
-    2. Grid Tracks eksperiments
-
-    Vari izmēģināt:
-
-    grid-template-columns: 200px 200px 200px 200px;
-
-    Tad katra kolonna ir tieši 200px plata.
-    390px platumā četras 200px kolonnas nevar ietilpt, tāpēc parādās
-    horizontāla pārplūde/scroll vai saturs iziet ārpus konteinera.
-
-    Otrais variants:
-
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-
-    fr nozīmē "fraction" — daļu no atlikušās pieejamās vietas.
-    2fr kolonna saņem divas daļas, bet katra 1fr kolonna saņem vienu.
-*/
 
 .galerija img {
     width: 100%;
-    height: 180px;
-
-    /*
-        3. Vienāda forma
-        4 / 3 nozīmē, ka platums ir 4 daļas,
-        bet augstums — 3 daļas.
-    */
+    height: auto;
     aspect-ratio: 4 / 3;
-
-    /*
-        object-fit: cover aizpilda visu laukumu.
-        Ja attēla proporcijas nesakrīt, liekā daļa tiek apgriezta.
-    */
     object-fit: cover;
-
     border: 2px solid black;
     border-radius: 8px;
-    box-sizing: border-box;
 }
 
-/*
-    6. Lielais pirmais attēls
-
-    grid-column: 1 / 3 -> aizņem 1. un 2. kolonnu.
-    grid-row: 1 / 3    -> aizņem 1. un 2. rindu.
-*/
-
+/* Task 4: mobile-first.
+   By default the large image is a normal one-cell Grid item.
+   Only when the viewport is at least 600px wide do we make it span
+   two columns and two rows. */
 .galerija img.liela {
-    grid-column: 1 / 3;
-    grid-row: 1 / 3;
-    height: 100%;
-    min-height: 375px;
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 0;
 }
 
-/* =========================
-   4. RESPONSIVE GRID
-   ========================= */
+@media screen and (max-width: 600px) {
+    nav {
+        width: 100%;
+    }
 
-/*
-    Lai galerija būtu responsīva bez @media:
+    .navigation {
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+    }
 
-    auto-fit:
-    - mēģina ievietot tik daudz kolonnu, cik iespējams;
-    - katra kolonna ir vismaz 150px;
-    - 1fr sadala atlikušo vietu starp kolonnām.
+    .navigation li {
+        width: 100%;
+        float: none;
+    }
 
-    Aptuveni:
-    1280px -> var būt 8 kolonnas
-    600px  -> var būt 3 kolonnas
-    390px  -> var būt 2 kolonnas
+    nav a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        font-size: 24px;
+    }
 
-    Precīzs skaits atkarīgs no pieejamā Grid platuma un gap.
+    nav a:hover {
+        font-size: 28px;
+    }
+}
 
-    Lai pārbaudītu šo uzdevumu, nomaini iepriekšējo deklarāciju uz:
+@media screen and (min-width: 600px) {
+    .galerija img.liela {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+        height: 100%;
+        min-height: 375px;
+    }
+}
 
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-*/
+.vw-demo {
+    margin-top: 40px;
+    padding: 15px;
+    border: 2px dashed black;
+    border-radius: 10px;
+}
 
-/*
-    5. auto-fit pret auto-fill
+.vw-virsraksts {
+    font-size: 8vw;
+    line-height: 1.05;
+    margin: 0;
+}
 
-    auto-fit:
-        tukšās izveidotās kolonnas tiek "saliktas", un esošie elementi
-        var izstiepties platāki.
-
-    auto-fill:
-        pārlūks saglabā arī tukšās iespējamās kolonnas,
-        tāpēc elementi ne vienmēr izstiepjas tik daudz.
-
-    Šajā darbā izvēlēts auto-fit, jo galerijai tas dod kompaktāku
-    izkārtojumu, kad ekrāns kļūst mazāks.
-*/
-
-/* =========================
-   7. GRID vs FLEXBOX
-   ========================= */
+/* 1vw = 1% of viewport width.
+   320px viewport -> 8vw = 25.6px
+   1280px viewport -> 8vw = 102.4px */
 
 .grid-explanation {
     margin-top: 50px;
@@ -358,3 +320,16 @@ h4 {
     margin: 0 auto;
     line-height: 1.6;
 }
+
+/*
+   Main causes of horizontal overflow were fixed by:
+   - width: 100% + max-width on containers
+   - max-width: 100% on the card
+   - responsive Flexbox navigation
+   - responsive Grid gallery
+   - responsive images
+   - box-sizing: border-box
+   - overflow-x: hidden as a final safety net
+
+   Test in DevTools at 320px, 390px, 768px and 1280px.
+*/
