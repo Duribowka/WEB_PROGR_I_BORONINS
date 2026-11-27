@@ -4,12 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile page</title>
-    <style>
-        .poga{
-            width: 100px;
-            height: 50px;
-        }
-    </style>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -42,8 +36,9 @@
                 <p>placeholder is a temporary substitute, symbol, or piece of text used to fill a space until final content, data, or a permanent person arrives.</p>
             </aside>
         </article>
+
         <article class="vizitkarte">
-            <img src="attels.jpg" width="160px">
+            <img src="attels.jpg" alt="Profile picture" width="160">
             <div>
                 <h3>Svjatoslavs, loma</h3>
                 <p>1 - 2 teikumi. 2 - teikums</p>
@@ -74,8 +69,8 @@
             </tr>
         </table>
 
-        <h4 class="display-none">Display will be none</h2>
-        <h4 class="visibility-hidden">Visibility will be hidden</h2>
+        <h4 class="display-none">Display will be none</h4>
+        <h4 class="visibility-hidden">Visibility will be hidden</h4>
 
         <span class="izcelts">
             Some random placeholder text for span element testing inline something yes
@@ -83,23 +78,105 @@
 
         <form>
             <label for="vards">Vards</label>
-            <input name="vards" type="text"><br>
-            <label for="mail" id="email">E-pasts</label>
-            <input name="mail" type="email"><br>
+            <input id="vards" name="vards" type="text"><br>
+
+            <label for="mail">E-pasts</label>
+            <input id="mail" name="mail" type="email"><br>
+
             <textarea name="description"></textarea><br>
+
             <label for="connect">Connect via:</label>
-            <select name="connect">
+            <select id="connect" name="connect">
                 <option value="email">email</option>
                 <option value="sms">sms</option>
                 <option value="phone">phone</option>
             </select><br>
-            <button class="poga" type="submit" value="Submit">Submit</button>
-        </form> 
-        <img src="html_logo.png" alt="HTML logo" width="125" height="100">
-        
-        <h5 class="specifity-test" id="specifity-text">Text with id and class for css specifity testing</p>
 
-        
+            <button class="poga" type="submit">Submit</button>
+        </form>
+
+        <img src="html_logo.png" alt="HTML logo" width="125" height="100">
+
+        <h5 class="specifity-test" id="specifity-text">Text with id and class for css specifity testing</h5>
+
+        <!--
+            1. GALERIJA
+            CSS Grid Container: .galerija
+            CSS Grid Tracks: grid-template-columns un gap.
+            Ir 8 attēli, lai var redzēt vairākas Grid kolonnas/rindas.
+        -->
+        <section id="galerija">
+            <h2>Galerija</h2>
+
+            <div class="galerija">
+                <img class="liela" src="attels.jpg" alt="Galerijas attēls 1">
+                <img src="attels.jpg" alt="Galerijas attēls 2">
+                <img src="attels.jpg" alt="Galerijas attēls 3">
+                <img src="attels.jpg" alt="Galerijas attēls 4">
+                <img src="attels.jpg" alt="Galerijas attēls 5">
+                <img src="attels.jpg" alt="Galerijas attēls 6">
+                <img src="attels.jpg" alt="Galerijas attēls 7">
+                <img src="attels.jpg" alt="Galerijas attēls 8">
+            </div>
+        </section>
+
+        <!--
+            2. CSS Grid Tracks eksperiments.
+
+            Šeit gala variants ir repeat(4, 1fr).
+            Eksperimentam to var nomainīt uz:
+            grid-template-columns: 200px 200px 200px 200px;
+            vai:
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+
+            1fr nozīmē vienu daļu no atlikušās pieejamās vietas.
+            Ar 200px četrām kolonnām vajag 800px + gap + padding,
+            tāpēc pie ~390px platuma saturs vairs neietilpst.
+        -->
+
+        <!--
+            3. Vienāda forma:
+            aspect-ratio: 4 / 3 nosaka platuma/augstuma proporciju.
+            object-fit: cover saglabā attēla proporcijas un apgriež lieko daļu,
+            ja attēls neatbilst elementa proporcijai.
+        -->
+
+        <!--
+            4. Responsīvs bez @media:
+            repeat(auto-fit, minmax(150px, 1fr))
+            1280px: parasti 8 kolonnas, ja pietiek vietas.
+            600px: parasti 3 kolonnas.
+            390px: parasti 2 kolonnas.
+            Precīzs skaits atkarīgs arī no gap, padding un pieejamā platuma.
+        -->
+
+        <!--
+            5. auto-fit pret auto-fill:
+            auto-fit "saliek" tukšās kolonnas, ja tajās nav elementu,
+            tāpēc esošie attēli var kļūt platāki.
+            auto-fill saglabā arī tukšās iespējamās kolonnas,
+            tāpēc elementi var palikt šaurāki.
+            Zemāk izmantots auto-fit.
+        -->
+
+        <!--
+            6. Pirmajam attēlam .liela:
+            grid-column: 1 / 3 nozīmē, ka tas aizņem 1. un 2. Grid kolonnu.
+            grid-row: 1 / 3 nozīmē, ka tas aizņem 1. un 2. Grid rindu.
+            height: 100% ļauj lielajam attēlam aizpildīt savu Grid laukumu.
+        -->
+
+        <section class="grid-explanation">
+            <h3>Grid / Flexbox izvēle</h3>
+            <p>
+                Navigācijai un vizītkartes elementiem piemērotāks ir Flexbox,
+                jo tie galvenokārt jāizkārto vienā dimensijā — rindā vai kolonnā.
+                Galerijai piemērotāks ir Grid, jo jāvada gan kolonnas, gan rindas.
+                Labs princips: ja izkārtojums virzās galvenokārt vienā virzienā,
+                sākt ar Flexbox; ja jāvada divas dimensijas, sākt ar Grid.
+            </p>
+        </section>
+
     </main>
 
     <footer>

@@ -1,6 +1,7 @@
 main {
-    margin: 100px;
-    max-width: 0 auto;
+    margin: 40px auto;
+    max-width: 1200px;
+    padding: 0 20px;
     text-align: center;
 }
 
@@ -18,23 +19,23 @@ header {
     border-radius: 25px;
 }
 
-footer{
+footer {
     background-color: #f9ffe6;
     border: 2px solid black;
     border-radius: 25px;
 }
 
-.text-color{
+.text-color {
     text-decoration: none;
     color: red;
 }
 
-.hex-color{
+.hex-color {
     text-decoration: none;
     color: #ffd500;
 }
 
-.rgb-color{
+.rgb-color {
     text-decoration: none;
     color: rgb(0, 162, 255);
 }
@@ -45,16 +46,14 @@ h1 {
     line-height: 200px;
     text-align: center;
 }
+
 h2 {
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: large;
     display: inline-block;
-}
-h2 {
     color: darkblue;
     background-color: #bdffd1;
 }
-/*Uzvar tads kuram ir vairak specifikacijas*/
 
 .table-text {
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
@@ -67,32 +66,33 @@ h2 {
     color: brown;
 }
 
-nav a{
+nav a {
     font-size: 30px;
 }
-nav a:hover{
+
+nav a:hover {
     font-size: 40px;
 }
 
-[type="email"]{
+[type="email"] {
     background-color: bisque;
 }
 
 h5 {
     color: yellow;
 }
-.specifity-test{
+
+.specifity-test {
     color: red;
 }
-#specifity-text{
+
+#specifity-text {
     color: green;
 }
-/* Uzvareja id, jo elements atteicas uz visiem elementiem lapaa, clase var but
-pieskirta vairakam elementiem bet id var but tikai vienam specifiskam elementam un
-tapec tiesi id uzvaras.
-*/
 
-table tr:nth-child(even){
+/* ID ir specifiskāks par klasi, tāpēc šeit uzvar #specifity-text. */
+
+table tr:nth-child(even) {
     background-color: #bdffd1;
 }
 
@@ -100,145 +100,261 @@ h1, h2, h3 {
     text-shadow: 2px 2px darkcyan;
 }
 
-.kartite{
+.kartite {
     width: 280px;
     padding: 15px;
     border: 4px solid black;
     box-sizing: border-box;
 }
-/* Sakuma kopeja platiba bija 280+4+4 piksels del border, bet ar box-sizing: border-box
- border ir ieklauts tajos 280 pikselu ierobezojuma un tagad kopeja platiba ir 280px.
-*/
 
-#first-section{
+/* box-sizing: border-box nozīmē, ka 280px jau ietver content + padding + border. */
+
+#first-section {
     margin-bottom: 20px;
 }
-/*Atstarpe starp tam ir 30px, jo atstarpe atteicas uz elementiem nevis citam atstarpem.*/
-#second-section{
+
+#second-section {
     margin-top: 30px;
 }
 
-/*Elementi ar display:
-<a> = inline
-<img> = inline
-<label> = inline
-
-<h1> = block
-<ul> = block
-<nav> = block
+/*
+    Display:
+    block       -> jauna rinda; width/height darbojas.
+    inline      -> jaunā rindā neiet; width/height parasti nepiemēro.
+    inline-block -> nav obligāti jauna rinda; width/height darbojas.
 */
 
-ul{
+ul {
     list-style-type: none;
     background-color: lightcyan;
     margin: 0;
-  padding: 0;
-  overflow: hidden;
+    padding: 0;
+    overflow: hidden;
 }
 
-ul li{
+ul li {
     float: left;
 }
 
 ul li a {
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
+    display: block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
 }
 
-.izcelts{
-
+.izcelts {
     border: 3px solid black;
     width: 200px;
     height: 40px;
     display: inline-block;
 }
 
-/* Ar display "inline-block" span mainijas un daboja width un height 200px un 40px */
-
-label{
+label {
     display: block;
 }
 
-img{
+img {
     display: block;
     margin: 0 auto;
     max-width: 100%;
 }
 
-/* margin: 0 auto nestradaja, kamer attels bija inline, jo img bija viena rinda ar citiem elementiem un
-nebija iespejams neko atdalit ar margin. */
+/* margin: 0 auto attēlam darbojas šeit, jo img ir block elements. */
 
-h4{
+h4 {
     font-size: 28px;
 }
 
-.display-none{
-    /*display: none;*/
+.display-none {
+    /* display: none; */
 }
 
-.visibility-hidden{
-    /*visibility: hidden;*/
+.visibility-hidden {
+    /* visibility: hidden; */
 }
 
-/* Elements ar display none pavisam pazuda no majaslapas bet elements ar visibility hidden palika
-tomer nebija redzams, nevareja to select bet ta vieta kur vins atradijas palika atdalita */
-
-/* 
-
-Display: block
-a) Ja, jauna rinda sakas.
-b) Height strada bet width nestrada jo block aiznem visu lapas width
-c) Maksimali
-
-Display: inline
-a) Nee.
-b) By default efekta nebus
-c) Tas aiznem tik daudz platuma cik nepieciesams saturam
- 
-Display: inline-block
-a) Nee
-b) Ja, width un height strada
-c) Tas aiznem tik daudz platuma cik nepieciesams saturam
- 
+/*
+    display: none pilnībā izņem elementu no izkārtojuma.
+    visibility: hidden paslēpj elementu, bet tā vieta paliek aizņemta.
 */
 
-/* Papildu uzdevumi */
+/* =========================
+   FLEXBOX
+   ========================= */
 
-/* Fons stiepjas pa visu lapas platumu jo h2 elementam id display block by default.
-Mainijot to uz inline-bloc, fonam bus vienadz platums ka tekstam ieks h2.
-*/
-
-.navigation{
+.navigation {
     display: flex;
-    gap: 150px;
-    width: 500px;
+    gap: 30px;
+    width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
 }
 
-.nav_element{
+.nav_element {
     display: inline-block;
 }
 
-.header{
+.header {
     display: flex;
     justify-content: center;
     align-items: stretch;
     align-content: stretch;
 }
 
-.vizitkarte{
+.vizitkarte {
     border: 2px solid black;
     display: flex;
-    gap: 100px;
+    gap: 30px;
     padding: 10px;
     border-radius: 5px;
     box-shadow: 5px 5px green;
     align-items: center;
     flex-wrap: wrap;
 }
-.vizitkarte p{
+
+.vizitkarte p {
     flex: 1 1 220px;
+}
+
+/*
+    Flexbox izvēle:
+    Navigācijai un vizītkartei ir viena galvenā ass, tāpēc Flexbox ir ērts.
+    Galerijai vajag vienlaikus kontrolēt rindas un kolonnas, tāpēc tur izmanto Grid.
+*/
+
+/* =========================
+   1. GALERIJA — CSS GRID
+   ========================= */
+
+#galerija {
+    margin-top: 50px;
+}
+
+.galerija {
+    display: grid; /* CSS Grid Container */
+
+    /*
+        Gala variants ir responsīvs.
+        Task 1 eksperimentam šo var nomainīt uz repeat(4, 1fr).
+        Grid Tracks = kolonnas un rindas, ko Grid izveido.
+    */
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+    gap: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/*
+    2. Grid Tracks eksperiments
+
+    Vari izmēģināt:
+
+    grid-template-columns: 200px 200px 200px 200px;
+
+    Tad katra kolonna ir tieši 200px plata.
+    390px platumā četras 200px kolonnas nevar ietilpt, tāpēc parādās
+    horizontāla pārplūde/scroll vai saturs iziet ārpus konteinera.
+
+    Otrais variants:
+
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+
+    fr nozīmē "fraction" — daļu no atlikušās pieejamās vietas.
+    2fr kolonna saņem divas daļas, bet katra 1fr kolonna saņem vienu.
+*/
+
+.galerija img {
+    width: 100%;
+    height: 180px;
+
+    /*
+        3. Vienāda forma
+        4 / 3 nozīmē, ka platums ir 4 daļas,
+        bet augstums — 3 daļas.
+    */
+    aspect-ratio: 4 / 3;
+
+    /*
+        object-fit: cover aizpilda visu laukumu.
+        Ja attēla proporcijas nesakrīt, liekā daļa tiek apgriezta.
+    */
+    object-fit: cover;
+
+    border: 2px solid black;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/*
+    6. Lielais pirmais attēls
+
+    grid-column: 1 / 3 -> aizņem 1. un 2. kolonnu.
+    grid-row: 1 / 3    -> aizņem 1. un 2. rindu.
+*/
+
+.galerija img.liela {
+    grid-column: 1 / 3;
+    grid-row: 1 / 3;
+    height: 100%;
+    min-height: 375px;
+}
+
+/* =========================
+   4. RESPONSIVE GRID
+   ========================= */
+
+/*
+    Lai galerija būtu responsīva bez @media:
+
+    auto-fit:
+    - mēģina ievietot tik daudz kolonnu, cik iespējams;
+    - katra kolonna ir vismaz 150px;
+    - 1fr sadala atlikušo vietu starp kolonnām.
+
+    Aptuveni:
+    1280px -> var būt 8 kolonnas
+    600px  -> var būt 3 kolonnas
+    390px  -> var būt 2 kolonnas
+
+    Precīzs skaits atkarīgs no pieejamā Grid platuma un gap.
+
+    Lai pārbaudītu šo uzdevumu, nomaini iepriekšējo deklarāciju uz:
+
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+*/
+
+/*
+    5. auto-fit pret auto-fill
+
+    auto-fit:
+        tukšās izveidotās kolonnas tiek "saliktas", un esošie elementi
+        var izstiepties platāki.
+
+    auto-fill:
+        pārlūks saglabā arī tukšās iespējamās kolonnas,
+        tāpēc elementi ne vienmēr izstiepjas tik daudz.
+
+    Šajā darbā izvēlēts auto-fit, jo galerijai tas dod kompaktāku
+    izkārtojumu, kad ekrāns kļūst mazāks.
+*/
+
+/* =========================
+   7. GRID vs FLEXBOX
+   ========================= */
+
+.grid-explanation {
+    margin-top: 50px;
+    padding: 20px;
+    border: 2px solid black;
+    border-radius: 10px;
+    background-color: #e6fffc;
+}
+
+.grid-explanation p {
+    max-width: 850px;
+    margin: 0 auto;
+    line-height: 1.6;
 }
